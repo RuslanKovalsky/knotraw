@@ -62,6 +62,7 @@ for (const a of apps) {
   if (!a.name || a.colors?.length !== 2) bad('нужны name и два цвета в colors');
   for (const key of ['tagline', 'text', 'features', ...(a.note ? ['note'] : [])]) for (const l of LANGS) if (!a[key]?.[l]?.length) bad(`нет ${key}.${l}`);
   for (const key of ['support', 'privacy', ...(a.site ? ['site'] : [])]) if (!a[key]?.en) bad(`нет ${key}.en`);
+  if (a.direct && !a.site) bad('для direct нужен адрес в site');
   if (!a.langs?.length || a.langs.some((l) => !NAMES[l])) bad('в langs нужны языки самого приложения из списка NAMES в build.mjs');
   if (!existsSync(`apps/${a.id}/icon.png`)) bad(`нет картинки apps/${a.id}/icon.png`);
 }
@@ -135,7 +136,7 @@ const start = (i, n) => 1 + 2 * (i % n) + (Math.floor(i / n) % 2);
 const place = (i) => ` style="--p:${start(i, PHONE)};--d:${start(i, WIDE)}"`;
 // Высота всех рядов, если ширина соты равна 1.
 const tall = (n) => (1.1547 * (0.75 * (Math.ceil((apps.length + 1) / n) - 1) + 1)).toFixed(3);
-const cell = (a, lang, root, t, i) => `<li${i === undefined ? '' : place(i)}><a class="cell" ${style(a)} href="${root}${dirOf(lang)}${a.id}/"><img src="${root}assets/apps/${a.id}/icon.png" alt="" width="128" height="128"><b>${esc(a.name)}</b><span class="tag">${esc(a.tagline[lang])}</span><span class="state">${esc(state(a, t))}</span></a></li>`;
+const cell = (a, lang, root, t, i) => `<li${i === undefined ? '' : place(i)}><a class="cell" ${style(a)} href="${a.direct ? esc(link(a.site, lang)) : `${root}${dirOf(lang)}${a.id}/`}"><img src="${root}assets/apps/${a.id}/icon.png" alt="" width="128" height="128"><b>${esc(a.name)}</b><span class="tag">${esc(a.tagline[lang])}</span><span class="state">${esc(state(a, t))}</span></a></li>`;
 
 for (const lang of LANGS) {
   const dir = dirOf(lang);

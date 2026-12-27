@@ -27,6 +27,8 @@ cd /Users/kovalskii/Desktop/AppsSite && python3 -m http.server 4173 -d docs
 cd /Users/kovalskii/Desktop/AppsSite && node build.mjs && node check.mjs
 ```
 
+Если у продукта есть свой сайт и сота должна вести сразу туда, укажите его в `site` и добавьте `"direct": true` (так сделан Expatlas).
+
 ## Добавить язык
 
 Положите флаг в `src/flags/<код>.svg` (86,6×100, края срежет сота). В `build.mjs` допишите код языка в `LANGS` и его тексты в `T`, а в `apps.json` переводы в `tagline`, `text`, `features` и `note`. Чего не хватает, подскажет `node build.mjs`. Ссылки `support`, `privacy` и `site` без перевода ведут на английские страницы.

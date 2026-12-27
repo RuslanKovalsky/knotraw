@@ -258,6 +258,7 @@
       "App Store",
       "Google Play"
     ],
+    "direct": true,
     "site": {
       "ru": "https://expatlas.app/ru",
       "en": "https://expatlas.app/en"
