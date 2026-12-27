@@ -1,0 +1,138 @@
+// Собирает сайт из apps.json и папок apps/<id>/ в docs/. Запуск: node build.mjs
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { logo } from './src/logo.mjs';
+
+const DOMAIN = 'knotraw.com';
+const EMAIL = 'hello@expatlas.app';
+const OUT = 'docs';
+const LANGS = ['en', 'ru'];
+const T = {
+  en: {
+    h1: 'Apps,', h1b: 'knot raw', lead: 'For moving, languages and exams. Pick a cell.',
+    title: 'Knotraw: apps for moving, languages and exams', desc: 'All Knotraw apps in one place: UseUS, Bali Talk, Neuro Words, Expatlas.',
+    soon: 'Coming soon', soonIn: (s) => `Coming soon to the ${s.join(' and ')}`, next: 'More to come',
+    appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play', site: (n) => `Open the ${n} website`,
+    all: 'All apps', shots: 'Screenshots', shot: (n, i) => `${n}, screenshot ${i}`, help: 'Help', support: 'Support', privacy: 'Privacy', others: 'Other apps',
+    langLabel: 'Language', lost: 'This page does not exist', home: 'Go to all apps',
+  },
+  ru: {
+    h1: 'Приложения,', h1b: 'доведённые до ума', lead: 'Для переезда, языков и экзаменов. Выберите соту.',
+    title: 'Knotraw: приложения для переезда, языков и экзаменов', desc: 'Все приложения Knotraw в одном месте: UseUS, Bali Talk, Neuro Words, Expatlas.',
+    soon: 'Скоро', soonIn: (s) => `Скоро в ${s.join(' и ')}`, next: 'Скоро новое',
+    appStore: 'Скачать в App Store', googlePlay: 'Скачать в Google Play', site: (n) => `Открыть сайт ${n}`,
+    all: 'Все приложения', shots: 'Снимки экрана', shot: (n, i) => `${n}, снимок экрана ${i}`, help: 'Помощь', support: 'Поддержка', privacy: 'Конфиденциальность', others: 'Другие приложения',
+    langLabel: 'Язык', lost: 'Такой страницы нет', home: 'Ко всем приложениям',
+  },
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const write = (file, text) => { mkdirSync(`${OUT}/${file}`.replace(/\/[^/]*$/, ''), { recursive: true }); writeFileSync(`${OUT}/${file}`, text); };
+const shotsOf = (id, lang) => (existsSync(`apps/${id}/${lang}`) ? readdirSync(`apps/${id}/${lang}`).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : []);
+
+const apps = JSON.parse(readFileSync('apps.json', 'utf8'));
+const seen = new Set();
+for (const a of apps) {
+  const bad = (m) => { throw new Error(`apps.json, ${a.id ?? '?'}: ${m}`); };
+  if (!/^[a-z0-9-]+$/.test(a.id ?? '') || LANGS.includes(a.id) || a.id === 'assets') bad('id должен быть из латинских букв, цифр и дефиса');
+  if (seen.has(a.id)) bad('такой id уже есть');
+  seen.add(a.id);
+  if (!a.name || a.colors?.length !== 2) bad('нужны name и два цвета в colors');
+  for (const key of ['tagline', 'text', 'features', 'support', 'privacy']) for (const l of LANGS) if (!a[key]?.[l]?.length) bad(`нет ${key}.${l}`);
+  if (!existsSync(`apps/${a.id}/icon.png`)) bad(`нет картинки apps/${a.id}/icon.png`);
+}
+
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(`${OUT}/assets`, { recursive: true });
+cpSync('src/fonts', `${OUT}/assets/fonts`, { recursive: true });
+cpSync('src/style.css', `${OUT}/assets/style.css`);
+cpSync('apps', `${OUT}/assets/apps`, { recursive: true, filter: (f) => !f.endsWith('.DS_Store') });
+write('assets/logo.svg', logo());
+if (existsSync('src/logo.png')) cpSync('src/logo.png', `${OUT}/assets/logo.png`);
+
+const size = (file) => {
+  const out = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', file], { encoding: 'utf8' });
+  return [...out.matchAll(/pixel\w+: (\d+)/g)].map((m) => m[1]);
+};
+const style = (a) => `style="--a:${esc(a.colors[0])};--b:${esc(a.colors[1])}"`;
+const state = (a, t) => [a.appStore && 'App Store', a.googlePlay && 'Google Play'].filter(Boolean).join(', ') || t.soon;
+
+// slug: '' для главной, 'useus/' для продукта. Английский лежит в корне, русский в /ru/.
+function page({ lang, slug, title, desc, body, lost }) {
+  const t = T[lang];
+  const depth = (slug ? 1 : 0) + (lang === 'ru' ? 1 : 0);
+  const root = lost ? '/' : '../'.repeat(depth) || './';
+  const url = (l) => `${root}${l === 'ru' ? 'ru/' : ''}${slug}`;
+  const abs = (l) => `https://${DOMAIN}/${l === 'ru' ? 'ru/' : ''}${slug}`;
+  const redirect = lang === 'en' && !lost
+    ? `<script>try{var l=localStorage.lang||((navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en');if(l==='ru')location.replace(${JSON.stringify(url('ru'))})}catch(e){}</script>\n` : '';
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+${redirect}<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#0D0B18">
+${lost ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(lang)}">
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).join('\n')}
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${abs(lang)}">
+<meta property="og:image" content="https://${DOMAIN}/assets/logo.png">`}
+<link rel="icon" href="${root}assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${root}assets/logo.png">
+<link rel="stylesheet" href="${root}assets/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="${root}${lang === 'ru' ? 'ru/' : ''}"><img src="${root}assets/logo.svg" alt="" width="38" height="38">Knotraw</a>
+<nav class="lang" aria-label="${t.langLabel}">${LANGS.map((l) => `<a href="${url(l)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''} onclick="try{localStorage.lang='${l}'}catch(e){}">${l.toUpperCase()}</a>`).join('')}</nav>
+</div></header>
+<main class="wrap">
+${body(root, t)}
+</main>
+<footer><div class="wrap"><span>© ${new Date().getFullYear()} Knotraw</span><a href="mailto:${EMAIL}">${EMAIL}</a></div></footer>
+</body>
+</html>
+`;
+}
+const cell = (a, lang, root, t) => `<li><a class="cell" ${style(a)} href="${root}${lang === 'ru' ? 'ru/' : ''}${a.id}/"><img src="${root}assets/apps/${a.id}/icon.png" alt="" width="128" height="128"><b>${esc(a.name)}</b><span class="tag">${esc(a.tagline[lang])}</span><span class="state">${esc(state(a, t))}</span></a></li>`;
+
+for (const lang of LANGS) {
+  const dir = lang === 'ru' ? 'ru/' : '';
+  write(`${dir}index.html`, page({ lang, slug: '', title: T[lang].title, desc: T[lang].desc, body: (root, t) => `<div class="intro"><h1>${t.h1} <span class="sunset">${t.h1b}</span></h1><p>${t.lead}</p></div>
+<ul class="comb">
+${apps.map((a) => cell(a, lang, root, t)).join('\n')}
+<li><div class="cell next"><span class="plus" aria-hidden="true">+</span><span>${t.next}</span></div></li>
+</ul>` }));
+
+  for (const a of apps) {
+    const shots = shotsOf(a.id, lang).length ? [lang, shotsOf(a.id, lang)] : [LANGS.find((l) => l !== lang), shotsOf(a.id, LANGS.find((l) => l !== lang))];
+    write(`${dir}${a.id}/index.html`, page({ lang, slug: `${a.id}/`, title: `${a.name}: ${a.tagline[lang]}`, desc: a.text[lang], body: (root, t) => `<a class="back" href="${root}${dir}">← ${t.all}</a>
+<div class="hero" ${style(a)}>
+<div class="id"><img src="${root}assets/apps/${a.id}/icon.png" alt="" width="76" height="76"><h1>${esc(a.name)}</h1></div>
+<p class="tagline">${esc(a.tagline[lang])}</p>
+<p class="text">${esc(a.text[lang])}</p>
+<div class="cta">${[
+      a.appStore && `<a class="btn" href="${esc(a.appStore)}">${t.appStore}</a>`,
+      a.googlePlay && `<a class="btn" href="${esc(a.googlePlay)}">${t.googlePlay}</a>`,
+      a.soon?.length && `<span class="soon">${esc(t.soonIn(a.soon))}</span>`,
+      a.site && `<a class="btn" href="${esc(a.site[lang])}">${esc(t.site(a.name))}</a>`,
+    ].filter(Boolean).join('')}</div>
+</div>
+<ul class="features">${a.features[lang].map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+${shots[1].length ? `<section><h2>${t.shots}</h2><div class="shots" tabindex="0" role="group" aria-label="${t.shots}">${shots[1].map((f, i) => {
+      const [w, h] = size(`apps/${a.id}/${shots[0]}/${f}`);
+      return `<img src="${root}assets/apps/${a.id}/${shots[0]}/${encodeURIComponent(f)}" alt="${esc(t.shot(a.name, i + 1))}" width="${w}" height="${h}"${i > 1 ? ' loading="lazy"' : ''}>`;
+    }).join('')}</div></section>` : ''}
+<section><h2>${t.help}</h2><div class="help"><a href="${esc(a.support[lang])}">${t.support}</a><a href="${esc(a.privacy[lang])}">${t.privacy}</a></div>${a.note ? `<p class="note">${esc(a.note[lang])}</p>` : ''}</section>
+${apps.length > 1 ? `<section><h2>${t.others}</h2><ul class="others">${apps.filter((b) => b !== a).map((b) => cell(b, lang, root, t)).join('')}</ul></section>` : ''}` }));
+  }
+}
+write('404.html', page({ lang: 'en', slug: '', lost: true, title: 'Knotraw: 404', desc: T.en.lost, body: () => `<div class="lost"><h1>404</h1><p>${T.en.lost}<br><span lang="ru">${T.ru.lost}</span></p><a class="btn" href="/">${T.en.home}</a></div>` }));
+const all = ['', ...apps.map((a) => `${a.id}/`)].flatMap((s) => [s, `ru/${s}`]);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `<url><loc>https://${DOMAIN}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${DOMAIN}/sitemap.xml\n`);
+write('CNAME', `${DOMAIN}\n`);
+write('.nojekyll', '');
+console.log(`Готово: ${apps.length} продуктов, ${all.length} страниц в ${OUT}/`);
