@@ -9,16 +9,16 @@ const OUT = 'docs';
 const LANGS = ['en', 'ru'];
 const T = {
   en: {
-    h1: 'Apps,', h1b: 'knot raw', lead: 'For moving, languages and exams. Pick a cell.',
-    title: 'Knotraw: apps for moving, languages and exams', desc: 'All Knotraw apps in one place: UseUS, Bali Talk, Neuro Words, Expatlas.',
+    h1: 'Apps,', h1b: 'knot raw', lead: 'For moving, learning and fun. Pick a cell.',
+    title: 'Knotraw: apps for moving, learning and fun', desc: 'All Knotraw apps in one place:',
     soon: 'Coming soon', soonIn: (s) => `Coming soon to the ${s.join(' and ')}`, next: 'More to come',
     appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play', site: (n) => `Open the ${n} website`,
     all: 'All apps', shots: 'Screenshots', shot: (n, i) => `${n}, screenshot ${i}`, help: 'Help', support: 'Support', privacy: 'Privacy', others: 'Other apps',
     langLabel: 'Language', lost: 'This page does not exist', home: 'Go to all apps',
   },
   ru: {
-    h1: 'Приложения,', h1b: 'доведённые до ума', lead: 'Для переезда, языков и экзаменов. Выберите соту.',
-    title: 'Knotraw: приложения для переезда, языков и экзаменов', desc: 'Все приложения Knotraw в одном месте: UseUS, Bali Talk, Neuro Words, Expatlas.',
+    h1: 'Приложения,', h1b: 'доведённые до ума', lead: 'Для переезда, учёбы и отдыха. Выберите соту.',
+    title: 'Knotraw: приложения для переезда, учёбы и отдыха', desc: 'Все приложения Knotraw в одном месте:',
     soon: 'Скоро', soonIn: (s) => `Скоро в ${s.join(' и ')}`, next: 'Скоро новое',
     appStore: 'Скачать в App Store', googlePlay: 'Скачать в Google Play', site: (n) => `Открыть сайт ${n}`,
     all: 'Все приложения', shots: 'Снимки экрана', shot: (n, i) => `${n}, снимок экрана ${i}`, help: 'Помощь', support: 'Поддержка', privacy: 'Конфиденциальность', others: 'Другие приложения',
@@ -100,7 +100,7 @@ const cell = (a, lang, root, t) => `<li><a class="cell" ${style(a)} href="${root
 
 for (const lang of LANGS) {
   const dir = lang === 'ru' ? 'ru/' : '';
-  write(`${dir}index.html`, page({ lang, slug: '', title: T[lang].title, desc: T[lang].desc, body: (root, t) => `<div class="intro"><h1>${t.h1} <span class="sunset">${t.h1b}</span></h1><p>${t.lead}</p></div>
+  write(`${dir}index.html`, page({ lang, slug: '', title: T[lang].title, desc: `${T[lang].desc} ${apps.map((a) => a.name).join(', ')}.`, body: (root, t) => `<div class="intro"><h1>${t.h1} <span class="sunset">${t.h1b}</span></h1><p>${t.lead}</p></div>
 <ul class="comb">
 ${apps.map((a) => cell(a, lang, root, t)).join('\n')}
 <li><div class="cell next"><span class="plus" aria-hidden="true">+</span><span>${t.next}</span></div></li>

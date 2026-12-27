@@ -2,15 +2,31 @@
   {
     "id": "useus",
     "name": "UseUS",
-    "colors": ["#D63A16", "#B5264F"],
-    "tagline": { "ru": "Экзамен на гражданство США на вашем языке", "en": "U.S. citizenship test in your language" },
+    "colors": [
+      "#D63A16",
+      "#B5264F"
+    ],
+    "tagline": {
+      "ru": "Экзамен на гражданство США на вашем языке",
+      "en": "U.S. citizenship test in your language"
+    },
     "text": {
       "ru": "Подготовка к экзамену 2025 года: вопросы звучат по-английски, а перевод и объяснения вы читаете на родном языке. Языков девять.",
       "en": "Prepare for the 2025 civics test: hear every question in English and read the explanation in your own language. Nine languages to choose from."
     },
     "features": {
-      "ru": ["Все 128 вопросов бесплатно", "Пробный тест на слух, как на собеседовании", "Разговор с офицером: вопросы анкеты N-400 и трудные слова", "План занятий к дате вашего интервью"],
-      "en": ["All 128 questions, free", "A mock test by voice, like the interview", "Talk with the officer: Form N-400 questions and their hard words", "A study plan for your interview date"]
+      "ru": [
+        "Все 128 вопросов бесплатно",
+        "Пробный тест на слух, как на собеседовании",
+        "Разговор с офицером: вопросы анкеты N-400 и трудные слова",
+        "План занятий к дате вашего интервью"
+      ],
+      "en": [
+        "All 128 questions, free",
+        "A mock test by voice, like the interview",
+        "Talk with the officer: Form N-400 questions and their hard words",
+        "A study plan for your interview date"
+      ]
     },
     "note": {
       "ru": "UseUS — неофициальное приложение. Оно не связано с USCIS и другими государственными органами США. Это помощь с языком и учёбой, а не юридический совет.",
@@ -18,67 +34,192 @@
     },
     "appStore": null,
     "googlePlay": null,
-    "soon": ["App Store"],
+    "soon": [
+      "App Store"
+    ],
     "site": null,
-    "support": { "ru": "https://ruslankovalsky.github.io/bali-talk/civics/#ru", "en": "https://ruslankovalsky.github.io/bali-talk/civics/#en" },
-    "privacy": { "ru": "https://ruslankovalsky.github.io/bali-talk/civics/privacy.html#ru", "en": "https://ruslankovalsky.github.io/bali-talk/civics/privacy.html#en" }
+    "support": {
+      "ru": "https://ruslankovalsky.github.io/bali-talk/civics/#ru",
+      "en": "https://ruslankovalsky.github.io/bali-talk/civics/#en"
+    },
+    "privacy": {
+      "ru": "https://ruslankovalsky.github.io/bali-talk/civics/privacy.html#ru",
+      "en": "https://ruslankovalsky.github.io/bali-talk/civics/privacy.html#en"
+    }
   },
   {
     "id": "bali-talk",
     "name": "Bali Talk",
-    "colors": ["#0F5E6E", "#00857A"],
-    "tagline": { "ru": "Индонезийский разговорник для жизни на Бали", "en": "The Indonesian phrasebook for life in Bali" },
+    "colors": [
+      "#0F5E6E",
+      "#00857A"
+    ],
+    "tagline": {
+      "ru": "Индонезийский разговорник для жизни на Бали",
+      "en": "The Indonesian phrasebook for life in Bali"
+    },
     "text": {
       "ru": "Фразы, которые нужны каждый день: на рынке, в кафе, на вилле, в храме и в экстренном случае. Нажмите на фразу, и телефон произнесёт её вслух.",
       "en": "The phrases you need every day: at the market, in a café, at your villa, at a temple and in an emergency. Tap a phrase to hear it spoken."
     },
     "features": {
-      "ru": ["172 фразы в 10 разделах", "Работает без интернета", "Подсказка произношения под каждой фразой", "Без регистрации и рекламы"],
-      "en": ["172 phrases in 10 categories", "Works without internet", "A pronunciation hint under every phrase", "No sign-up and no ads"]
+      "ru": [
+        "172 фразы в 10 разделах",
+        "Работает без интернета",
+        "Подсказка произношения под каждой фразой",
+        "Без регистрации и рекламы"
+      ],
+      "en": [
+        "172 phrases in 10 categories",
+        "Works without internet",
+        "A pronunciation hint under every phrase",
+        "No sign-up and no ads"
+      ]
     },
     "appStore": "https://apps.apple.com/app/id6845629852",
     "googlePlay": null,
     "site": null,
-    "support": { "ru": "https://ruslankovalsky.github.io/bali-talk/", "en": "https://ruslankovalsky.github.io/bali-talk/" },
-    "privacy": { "ru": "https://ruslankovalsky.github.io/bali-talk/privacy.html", "en": "https://ruslankovalsky.github.io/bali-talk/privacy.html" }
+    "support": {
+      "ru": "https://ruslankovalsky.github.io/bali-talk/",
+      "en": "https://ruslankovalsky.github.io/bali-talk/"
+    },
+    "privacy": {
+      "ru": "https://ruslankovalsky.github.io/bali-talk/privacy.html",
+      "en": "https://ruslankovalsky.github.io/bali-talk/privacy.html"
+    }
   },
   {
     "id": "neuro-words",
     "name": "Neuro Words",
-    "colors": ["#2557E8", "#4B32C3"],
-    "tagline": { "ru": "Новые слова за пару минут в день", "en": "New words in a couple of minutes a day" },
+    "colors": [
+      "#2557E8",
+      "#4B32C3"
+    ],
+    "tagline": {
+      "ru": "Новые слова за пару минут в день",
+      "en": "New words in a couple of minutes a day"
+    },
     "text": {
       "ru": "Карточки для запоминания слов: английский, индонезийский и итальянский. Приложение само решает, когда показать слово снова, а геккон Чичак растёт вместе с вашим словарём.",
       "en": "Flashcards for learning Indonesian and Italian words. The app decides when to show a word again, and Chichak the gecko grows along with your vocabulary."
     },
     "features": {
-      "ru": ["4000 самых нужных слов в каждом языке", "Уровни от A1 до B2 и короткий тест для старта", "Озвучка и живая фраза к каждому слову", "Без регистрации и рекламы"],
-      "en": ["4000 most useful words in each language", "Levels A1 to B2 and a short test to start", "Audio and a real-life phrase for every word", "No sign-up and no ads"]
+      "ru": [
+        "4000 самых нужных слов в каждом языке",
+        "Уровни от A1 до B2 и короткий тест для старта",
+        "Озвучка и живая фраза к каждому слову",
+        "Без регистрации и рекламы"
+      ],
+      "en": [
+        "4000 most useful words in each language",
+        "Levels A1 to B2 and a short test to start",
+        "Audio and a real-life phrase for every word",
+        "No sign-up and no ads"
+      ]
     },
     "appStore": "https://apps.apple.com/app/id6846319417",
     "googlePlay": null,
     "site": null,
-    "support": { "ru": "https://ruslankovalsky.github.io/bali-talk/neuro-words/", "en": "https://ruslankovalsky.github.io/bali-talk/neuro-words/" },
-    "privacy": { "ru": "https://ruslankovalsky.github.io/bali-talk/neuro-words/privacy.html", "en": "https://ruslankovalsky.github.io/bali-talk/neuro-words/privacy.html" }
+    "support": {
+      "ru": "https://ruslankovalsky.github.io/bali-talk/neuro-words/",
+      "en": "https://ruslankovalsky.github.io/bali-talk/neuro-words/"
+    },
+    "privacy": {
+      "ru": "https://ruslankovalsky.github.io/bali-talk/neuro-words/privacy.html",
+      "en": "https://ruslankovalsky.github.io/bali-talk/neuro-words/privacy.html"
+    }
   },
   {
     "id": "expatlas",
     "name": "Expatlas",
-    "colors": ["#B5166F", "#6D3BE0"],
-    "tagline": { "ru": "Переезд и жизнь на Бали в одном приложении", "en": "Moving to and living in Bali, in one app" },
+    "colors": [
+      "#B5166F",
+      "#6D3BE0"
+    ],
+    "tagline": {
+      "ru": "Переезд и жизнь на Бали в одном приложении",
+      "en": "Moving to and living in Bali, in one app"
+    },
     "text": {
       "ru": "Визы, жильё, банки, школы и врачи простыми словами, проверенные места на карте и люди рядом. У каждого раздела есть официальные источники и дата проверки.",
       "en": "Visas, housing, banks, schools and healthcare in plain words, trusted places on the map and people nearby. Every section shows its official sources and the date it was checked."
     },
     "features": {
-      "ru": ["Все виды виз: сроки, цены и шаги", "Кафе, пляжи и коворкинги с отзывами", "Встречи: позовите людей на кофе или сёрф", "Экстренные номера и больницы без интернета"],
-      "en": ["Every visa type: terms, prices and steps", "Cafes, beaches and coworkings with reviews", "Hangouts: invite people for coffee or surf", "Emergency numbers and hospitals, offline"]
+      "ru": [
+        "Все виды виз: сроки, цены и шаги",
+        "Кафе, пляжи и коворкинги с отзывами",
+        "Встречи: позовите людей на кофе или сёрф",
+        "Экстренные номера и больницы без интернета"
+      ],
+      "en": [
+        "Every visa type: terms, prices and steps",
+        "Cafes, beaches and coworkings with reviews",
+        "Hangouts: invite people for coffee or surf",
+        "Emergency numbers and hospitals, offline"
+      ]
     },
     "appStore": null,
     "googlePlay": null,
-    "soon": ["App Store", "Google Play"],
-    "site": { "ru": "https://expatlas.app/ru", "en": "https://expatlas.app/en" },
-    "support": { "ru": "https://expatlas.app/ru/support", "en": "https://expatlas.app/en/support" },
-    "privacy": { "ru": "https://expatlas.app/ru/privacy", "en": "https://expatlas.app/en/privacy" }
+    "soon": [
+      "App Store",
+      "Google Play"
+    ],
+    "site": {
+      "ru": "https://expatlas.app/ru",
+      "en": "https://expatlas.app/en"
+    },
+    "support": {
+      "ru": "https://expatlas.app/ru/support",
+      "en": "https://expatlas.app/en/support"
+    },
+    "privacy": {
+      "ru": "https://expatlas.app/ru/privacy",
+      "en": "https://expatlas.app/en/privacy"
+    }
+  },
+  {
+    "id": "broken-rooster",
+    "name": "Broken Rooster",
+    "colors": [
+      "#176B3A",
+      "#2B8A3E"
+    ],
+    "tagline": {
+      "ru": "Почини петуха и сделай звездой",
+      "en": "Fix him, tune him, make him a star"
+    },
+    "text": {
+      "ru": "Игра про петуха из старого гаража. Вырастите его из цыплёнка, прокачайте как машину и выведите на шоу шуточного рестлинга. В игре никто не страдает: уставший петух просто ложится отдохнуть.",
+      "en": "A pet game about a rooster from a run-down garage. Raise him from a chick, tune him like a car and take him to a comedy wrestling show. Nobody gets hurt: a tired rooster simply lies down."
+    },
+    "features": {
+      "ru": [
+        "Одиннадцать петухов, один наполовину динозавр",
+        "Уход каждый день: кормить, купать, укладывать спать",
+        "Шоу из восьми серий с Доном Паво",
+        "Работает без интернета и регистрации"
+      ],
+      "en": [
+        "Eleven roosters, one of them half dinosaur",
+        "Daily care: feed him, wash him, put him to bed",
+        "A show in eight episodes with Don Pavo",
+        "Works without internet or an account"
+      ]
+    },
+    "appStore": null,
+    "googlePlay": null,
+    "soon": [
+      "App Store",
+      "Google Play"
+    ],
+    "site": null,
+    "support": {
+      "ru": "https://ruslankovalsky.github.io/broken-rooster/",
+      "en": "https://ruslankovalsky.github.io/broken-rooster/"
+    },
+    "privacy": {
+      "ru": "https://ruslankovalsky.github.io/broken-rooster/privacy.html#ru",
+      "en": "https://ruslankovalsky.github.io/broken-rooster/privacy.html#en"
+    }
   }
 ]
