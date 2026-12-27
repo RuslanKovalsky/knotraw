@@ -9,7 +9,8 @@ for (const f of files('docs').filter((x) => x.endsWith('.html'))) {
     if (u.startsWith('mailto:') || u.startsWith('https://knotraw.com')) continue;
     if (u.startsWith('http')) { out.add(u.split('#')[0]); continue; }
     local++;
-    let p = u.startsWith('/') ? join('docs', u) : join(dirname(f), decodeURIComponent(u));
+    const path = decodeURIComponent(u.split(/[?#]/)[0]);
+    let p = path.startsWith('/') ? join('docs', path) : join(dirname(f), path);
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     if (!existsSync(p)) bad.push(`${f}: ${u}`);
   }

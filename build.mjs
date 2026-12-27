@@ -1,6 +1,7 @@
 // Собирает сайт из apps.json и папок apps/<id>/ в docs/. Запуск: node build.mjs
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { logo } from './src/logo.mjs';
 
 const DOMAIN = 'knotraw.com';
@@ -47,6 +48,8 @@ cpSync('src/fonts', `${OUT}/assets/fonts`, { recursive: true });
 cpSync('src/style.css', `${OUT}/assets/style.css`);
 cpSync('apps', `${OUT}/assets/apps`, { recursive: true, filter: (f) => !f.endsWith('.DS_Store') });
 write('assets/logo.svg', logo());
+// Меняется вместе со стилями, чтобы браузер не брал старые из своей памяти.
+const cssVersion = createHash('sha256').update(readFileSync('src/style.css')).digest('hex').slice(0, 8);
 if (existsSync('src/logo.png')) cpSync('src/logo.png', `${OUT}/assets/logo.png`);
 
 const size = (file) => {
@@ -81,7 +84,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).jo
 <meta property="og:image" content="https://${DOMAIN}/assets/logo.png">`}
 <link rel="icon" href="${root}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}assets/logo.png">
-<link rel="stylesheet" href="${root}assets/style.css">
+<link rel="stylesheet" href="${root}assets/style.css?v=${cssVersion}">
 </head>
 <body>
 <header><div class="wrap">
