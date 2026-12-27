@@ -96,14 +96,21 @@ ${body(root, t)}
 </html>
 `;
 }
-const cell = (a, lang, root, t) => `<li><a class="cell" ${style(a)} href="${root}${lang === 'ru' ? 'ru/' : ''}${a.id}/"><img src="${root}assets/apps/${a.id}/icon.png" alt="" width="128" height="128"><b>${esc(a.name)}</b><span class="tag">${esc(a.tagline[lang])}</span><span class="state">${esc(state(a, t))}</span></a></li>`;
+// Место соты: ряды одинаковой длины, каждый второй сдвинут на полсоты.
+const PHONE = 2;
+const WIDE = apps.length + 1 > 6 ? 4 : 3;
+const start = (i, n) => 1 + 2 * (i % n) + (Math.floor(i / n) % 2);
+const place = (i) => ` style="--p:${start(i, PHONE)};--d:${start(i, WIDE)}"`;
+// Высота всех рядов, если ширина соты равна 1.
+const tall = (n) => (1.1547 * (0.75 * (Math.ceil((apps.length + 1) / n) - 1) + 1)).toFixed(3);
+const cell = (a, lang, root, t, i) => `<li${i === undefined ? '' : place(i)}><a class="cell" ${style(a)} href="${root}${lang === 'ru' ? 'ru/' : ''}${a.id}/"><img src="${root}assets/apps/${a.id}/icon.png" alt="" width="128" height="128"><b>${esc(a.name)}</b><span class="tag">${esc(a.tagline[lang])}</span><span class="state">${esc(state(a, t))}</span></a></li>`;
 
 for (const lang of LANGS) {
   const dir = lang === 'ru' ? 'ru/' : '';
   write(`${dir}index.html`, page({ lang, slug: '', title: T[lang].title, desc: `${T[lang].desc} ${apps.map((a) => a.name).join(', ')}.`, body: (root, t) => `<div class="intro"><h1>${t.h1} <span class="sunset">${t.h1b}</span></h1><p>${t.lead}</p></div>
-<ul class="comb">
-${apps.map((a) => cell(a, lang, root, t)).join('\n')}
-<li><div class="cell next"><span class="plus" aria-hidden="true">+</span><span>${t.next}</span></div></li>
+<ul class="comb" style="--pn:${PHONE};--k:${tall(PHONE)};--wn:${WIDE};--wk:${tall(WIDE)}">
+${apps.map((a, i) => cell(a, lang, root, t, i)).join('\n')}
+<li${place(apps.length)}><div class="cell next"><span class="plus" aria-hidden="true">+</span><span>${t.next}</span></div></li>
 </ul>` }));
 
   for (const a of apps) {
