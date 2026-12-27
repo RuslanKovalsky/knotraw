@@ -29,7 +29,7 @@ cd /Users/kovalskii/Desktop/AppsSite && node build.mjs && node check.mjs
 
 ## Добавить язык
 
-В `build.mjs` допишите код языка в `LANGS` и его тексты в `T`, а в `apps.json` переводы в `tagline`, `text`, `features` и `note`. Чего не хватает, подскажет `node build.mjs`. Ссылки `support`, `privacy` и `site` без перевода ведут на английские страницы.
+Положите флаг в `src/flags/<код>.svg` (86,6×100, края срежет сота). В `build.mjs` допишите код языка в `LANGS` и его тексты в `T`, а в `apps.json` переводы в `tagline`, `text`, `features` и `note`. Чего не хватает, подскажет `node build.mjs`. Ссылки `support`, `privacy` и `site` без перевода ведут на английские страницы.
 
 ## Приложение вышло в магазин
 

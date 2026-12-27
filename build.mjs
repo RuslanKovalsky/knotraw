@@ -52,6 +52,7 @@ const write = (file, text) => { mkdirSync(`${OUT}/${file}`.replace(/\/[^/]*$/, '
 const shotsOf = (id, lang) => (existsSync(`apps/${id}/${lang}`) ? readdirSync(`apps/${id}/${lang}`).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : []);
 
 const apps = JSON.parse(readFileSync('apps.json', 'utf8'));
+for (const l of LANGS) if (!existsSync(`src/flags/${l}.svg`)) throw new Error(`нет флага src/flags/${l}.svg`);
 const seen = new Set();
 for (const a of apps) {
   const bad = (m) => { throw new Error(`apps.json, ${a.id ?? '?'}: ${m}`); };
@@ -68,6 +69,7 @@ for (const a of apps) {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(`${OUT}/assets`, { recursive: true });
 cpSync('src/fonts', `${OUT}/assets/fonts`, { recursive: true });
+cpSync('src/flags', `${OUT}/assets/flags`, { recursive: true });
 cpSync('src/style.css', `${OUT}/assets/style.css`);
 cpSync('apps', `${OUT}/assets/apps`, { recursive: true, filter: (f) => !f.endsWith('.DS_Store') });
 write('assets/logo.svg', logo());
@@ -115,14 +117,13 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${tag(l)}" href="${abs(l)}">
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="${root}${dirOf(lang)}"><img src="${root}assets/logo.svg" alt="" width="38" height="38">Knotraw</a>
-<details class="lang"><summary aria-label="${t.langLabel}: ${NAMES[lang]}">${NAMES[lang]}</summary><nav aria-label="${t.langLabel}">${LANGS.map((l) => `<a href="${url(l)}" lang="${tag(l)}" hreflang="${tag(l)}"${l === lang ? ' aria-current="true"' : ''} onclick="try{localStorage.lang='${l}'}catch(e){}">${NAMES[l]}</a>`).join('')}</nav></details>
+<a class="brand" href="${root}${dirOf(lang)}"><img src="${root}assets/logo.svg" alt="" width="38" height="38"><span>Knotraw</span></a>
+<nav class="lang" aria-label="${t.langLabel}">${LANGS.map((l) => `<a href="${url(l)}" lang="${tag(l)}" hreflang="${tag(l)}" title="${NAMES[l]}" aria-label="${NAMES[l]}"${l === lang ? ' aria-current="true"' : ''} onclick="try{localStorage.lang='${l}'}catch(e){}"><img src="${root}assets/flags/${l}.svg" alt="" width="87" height="100"></a>`).join('')}</nav>
 </div></header>
 <main class="wrap">
 ${body(root, t)}
 </main>
 <footer><div class="wrap"><span>© ${new Date().getFullYear()} Knotraw</span><a href="mailto:${EMAIL}">${EMAIL}</a></div></footer>
-<script>(function(){var d=document.querySelector('.lang');addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.firstChild.focus()}})})()</script>
 </body>
 </html>
 `;
