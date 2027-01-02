@@ -176,6 +176,8 @@ write('404.html', page({ lang: 'en', slug: '', lost: true, title: 'Knotraw: 404'
 const all = ['', ...apps.map((a) => `${a.id}/`)].flatMap((s) => LANGS.map((l) => `${dirOf(l)}${s}`));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `<url><loc>https://${DOMAIN}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://${DOMAIN}/sitemap.xml\n`);
+// Google AdMob сверяет издателя рекламы в играх по этому файлу.
+write('app-ads.txt', 'google.com, pub-9489229143799152, DIRECT, f08c47fec0942fa0\n');
 write('CNAME', `${DOMAIN}\n`);
 write('.nojekyll', '');
 console.log(`Готово: ${apps.length} продуктов, ${all.length} страниц в ${OUT}/`);
